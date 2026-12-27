@@ -3,8 +3,16 @@
 cd /var/www/html
 mkdir -p /run/php
 
+tries=0
+max_tries=30
+
 while ! mariadb-admin ping -h mariadb --silent; do
-    echo "Can't connect MariaDB server, waiting..."
+    tries=$((tries + 1))
+    if [ "$tries" -ge "$max_tries" ]; then
+        echo "MariaDB is not reachable after $max_tries attempts, exiting." >&2
+        exit 1
+    fi
+    echo "Can't connect MariaDB server, waiting... ($tries/$max_tries)"
     sleep 2
 done
 
