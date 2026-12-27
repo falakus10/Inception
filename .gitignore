@@ -1,0 +1,19 @@
+# Gizli bilgiler
+.env
+*.env
+secrets/
+
+# TLS anahtar ve sertifikaları
+*.key
+*.crt
+*.pem
+
+# Yerel hata takip listesi
+hatalar.md
+
+# Editör ve işletim sistemi dosyaları
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
