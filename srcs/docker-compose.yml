@@ -44,13 +44,13 @@ volumes:
     driver_opts:
       type: none
       o: bind
-      device: /sgoinfre/falakus/data/mariadb
+      device: /home/falakus/data/mariadb
   wordpress_data:
     driver: local
     driver_opts:
       type: none
       o: bind
-      device: /sgoinfre/falakus/data/wordpress
+      device: /home/falakus/data/wordpress
 
 networks:
   inception_net:
