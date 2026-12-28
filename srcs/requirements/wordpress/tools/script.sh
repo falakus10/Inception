@@ -1,5 +1,7 @@
 #!/bin/bash
 
+set -e
+
 cd /var/www/html
 mkdir -p /run/php
 
@@ -19,7 +21,7 @@ done
 if [ ! -f /var/www/html/wp-config.php ]; then
 
     # wp-config.php yalnızca indirme başarılıysa oluşur
-    wp core download --force --allow-root && \
+    wp core download --force --allow-root
     wp config create \
         --allow-root \
         --dbname="${MYSQL_DATABASE}" \

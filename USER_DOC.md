@@ -1,0 +1,60 @@
+# User documentation
+
+This guide is for the people who use or administer the website.
+
+## Services
+
+| Service | What it does |
+| --- | --- |
+| nginx | Receives the visitors over HTTPS |
+| WordPress | Runs the website and its administration panel |
+| MariaDB | Stores posts, comments, users and settings |
+
+## Start and stop
+
+Run these commands from the root of the project:
+
+| Command | Effect |
+| --- | --- |
+| `make` | Builds and starts the project |
+| `make down` | Stops the project and keeps the data |
+
+The first start takes longer because WordPress is downloaded and installed. The site can show a "502 Bad Gateway" page until this is finished.
+
+**Warning:** `make fclean` and `make re` permanently delete the website and the database.
+
+## Access the website
+
+- Website: <https://falakus.42.fr>
+- Administration panel: <https://falakus.42.fr/wp-admin>
+
+The browser shows a security warning because the certificate is self-signed. This is expected; accept it to continue. The address must start with `https://`, because port 80 is closed.
+
+If the address is not found, check that `/etc/hosts` contains `127.0.0.1 falakus.42.fr`.
+
+## Credentials
+
+All credentials are in the file `srcs/.env`. Do not share this file or add it to Git.
+
+| Variables | Account |
+| --- | --- |
+| `WP_ADMIN_USER`, `WP_ADMIN_PASSWORD` | WordPress administrator |
+| `WP_USER`, `WP_USER_PASSWORD` | WordPress author |
+| `MYSQL_USER`, `MYSQL_PASSWORD` | Database account used by WordPress |
+| `MYSQL_ROOT_PASSWORD` | Database administrator |
+
+These values are used only during the first installation. Editing the file later does not change an existing password. To change a WordPress password, use **Users** in the administration panel.
+
+## Check that everything works
+
+```sh
+docker ps
+```
+
+`nginx`, `wordpress` and `mariadb` must all have the status `Up`. If one of them is missing or shows `Restarting`, read its messages:
+
+```sh
+docker logs nginx
+docker logs wordpress
+docker logs mariadb
+```
