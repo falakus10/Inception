@@ -18,15 +18,17 @@ done
 
 if [ ! -f /var/www/html/wp-config.php ]; then
 
-    wp core download --allow-root
-
+    # wp-config.php yalnızca indirme başarılıysa oluşur
+    wp core download --force --allow-root && \
     wp config create \
         --allow-root \
         --dbname=${MYSQL_DATABASE} \
         --dbuser=${MYSQL_USER} \
         --dbpass=${MYSQL_PASSWORD} \
         --dbhost=mariadb:3306
+fi
 
+if ! wp core is-installed --allow-root; then
     wp core install \
         --allow-root \
         --url=${DOMAIN_NAME} \
@@ -34,7 +36,9 @@ if [ ! -f /var/www/html/wp-config.php ]; then
         --admin_user=${WP_ADMIN_USER} \
         --admin_password=${WP_ADMIN_PASSWORD} \
         --admin_email=${WP_ADMIN_EMAIL}
+fi
 
+if ! wp user get "${WP_USER}" --allow-root > /dev/null 2>&1; then
     wp user create \
         ${WP_USER} \
         ${WP_USER_EMAIL} \
@@ -42,5 +46,8 @@ if [ ! -f /var/www/html/wp-config.php ]; then
         --role=author \
         --allow-root
 fi
+
+# php-fpm www-data ile çalışır; dosyalara yazabilmesi gerekir
+chown -R www-data:www-data /var/www/html
 
 exec php-fpm8.2 -F
