@@ -6,6 +6,10 @@ RUN apt-get update && \
     php-mysql \
     php-curl \
     php-gd \
+    php-zip \
+    php-xml \
+    php-mbstring \
+    php-intl \
     curl \
     mariadb-client && \
     rm -rf /var/lib/apt/lists/*

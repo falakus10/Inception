@@ -22,11 +22,10 @@ down:
 	@docker-compose $(COMPOSE_FILES) down
 
 clean: down
-	@docker system prune -a --force
+	@docker-compose $(COMPOSE_FILES) down --rmi all
 
 fclean: clean
-	@docker-compose $(COMPOSE_FILES) down -v
-	@docker volume rm $$(docker volume ls -q) 2>/dev/null || true
+	@docker-compose $(COMPOSE_FILES) down -v --rmi all
 	@rm -rf $(DATA_DIR)
 
 re: fclean all
