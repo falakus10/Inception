@@ -4,8 +4,12 @@ services:
     image: mariadb:inception
     container_name: mariadb
     restart: always
-    env_file:
-      - .env
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+    secrets:
+      - db_root_password
+      - db_password
     volumes:
       - mariadb_data:/var/lib/mysql
     networks:
@@ -16,8 +20,18 @@ services:
     image: wordpress:inception
     container_name: wordpress
     restart: always
-    env_file:
-      - .env
+    environment:
+      DOMAIN_NAME: ${DOMAIN_NAME}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      WP_ADMIN_USER: ${WP_ADMIN_USER}
+      WP_ADMIN_EMAIL: ${WP_ADMIN_EMAIL}
+      WP_USER: ${WP_USER}
+      WP_USER_EMAIL: ${WP_USER_EMAIL}
+    secrets:
+      - db_password
+      - wp_admin_password
+      - wp_user_password
     depends_on:
       - mariadb
     volumes:
@@ -26,12 +40,13 @@ services:
       - inception_net
 
   nginx:
-    build: ./requirements/nginx
+    build:
+      context: ./requirements/nginx
+      args:
+        DOMAIN_NAME: ${DOMAIN_NAME}
     image: nginx:inception
     container_name: nginx
     restart: always
-    env_file:
-      - .env
     depends_on:
       - wordpress
     ports:
@@ -41,6 +56,8 @@ services:
     networks:
       - inception_net
 
+# Named volumes managed by Docker. driver_opts only sets where the local driver
+# stores the data, because the subject requires /home/login/data.
 volumes:
   mariadb_data:
     driver: local
@@ -54,6 +71,16 @@ volumes:
       type: none
       o: bind
       device: /home/falakus/data/wordpress
+
+secrets:
+  db_root_password:
+    file: ../secrets/db_root_password.txt
+  db_password:
+    file: ../secrets/db_password.txt
+  wp_admin_password:
+    file: ../secrets/wp_admin_password.txt
+  wp_user_password:
+    file: ../secrets/wp_user_password.txt
 
 networks:
   inception_net:

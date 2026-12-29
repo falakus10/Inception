@@ -2,6 +2,20 @@
 
 set -e
 
+# Şifreyi /run/secrets altından okur; dosya yoksa veya boşsa kurulum durur
+read_secret() {
+    local file="/run/secrets/$1"
+    if [ ! -f "$file" ] || [ ! -s "$file" ]; then
+        echo "Secret '$1' is missing or empty." >&2
+        return 1
+    fi
+    tr -d '\r\n' < "$file"
+}
+
+DB_PASSWORD=$(read_secret db_password)
+WP_ADMIN_PASSWORD=$(read_secret wp_admin_password)
+WP_USER_PASSWORD=$(read_secret wp_user_password)
+
 cd /var/www/html
 mkdir -p /run/php
 
@@ -26,7 +40,7 @@ if [ ! -f /var/www/html/wp-config.php ]; then
         --allow-root \
         --dbname="${MYSQL_DATABASE}" \
         --dbuser="${MYSQL_USER}" \
-        --dbpass="${MYSQL_PASSWORD}" \
+        --dbpass="${DB_PASSWORD}" \
         --dbhost=mariadb:3306
 fi
 

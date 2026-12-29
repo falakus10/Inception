@@ -34,16 +34,16 @@ If the address is not found, check that `/etc/hosts` contains `127.0.0.1 falakus
 
 ## Credentials
 
-All credentials are in the file `srcs/.env`. Do not share this file or add it to Git.
+User names are in the file `srcs/.env`. Each password is in its own file in the `secrets` directory. Do not share these files or add them to Git.
 
-| Variables | Account |
-| --- | --- |
-| `WP_ADMIN_USER`, `WP_ADMIN_PASSWORD` | WordPress administrator |
-| `WP_USER`, `WP_USER_PASSWORD` | WordPress author |
-| `MYSQL_USER`, `MYSQL_PASSWORD` | Database account used by WordPress |
-| `MYSQL_ROOT_PASSWORD` | Database administrator |
+| Account | User name | Password file |
+| --- | --- | --- |
+| WordPress administrator | `WP_ADMIN_USER` | `secrets/wp_admin_password.txt` |
+| WordPress author | `WP_USER` | `secrets/wp_user_password.txt` |
+| Database account used by WordPress | `MYSQL_USER` | `secrets/db_password.txt` |
+| Database administrator | `root` | `secrets/db_root_password.txt` |
 
-These values are used only during the first installation. Editing the file later does not change an existing password. To change a WordPress password, use **Users** in the administration panel.
+These values are used only during the first installation. Editing the files later does not change an existing password. To change a WordPress password, use **Users** in the administration panel.
 
 ## Check that everything works
 

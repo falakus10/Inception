@@ -28,7 +28,7 @@ Requirements: a Linux virtual machine with Docker, the `docker-compose` command 
    127.0.0.1 falakus.42.fr
    ```
 
-2. Create `srcs/.env`. It is not in the repository because it contains passwords. The full list of variables is in [DEV_DOC.md](DEV_DOC.md).
+2. Create `srcs/.env` (settings) and the four password files in `secrets/`. They are not in the repository. The full list is in [DEV_DOC.md](DEV_DOC.md).
 
 3. Build and start everything from the root of the repository:
 
@@ -48,7 +48,7 @@ Docker Compose builds the three images, then creates the network, the volumes an
 
 ```
 Makefile                      build, start, stop and clean commands
-srcs/docker-compose.yml       services, network and volumes
+srcs/docker-compose.yml       services, network, volumes and secrets
 srcs/requirements/nginx/      Dockerfile and server configuration
 srcs/requirements/wordpress/  Dockerfile, php-fpm pool and setup script
 srcs/requirements/mariadb/    Dockerfile, server configuration and setup script
@@ -59,7 +59,8 @@ srcs/requirements/mariadb/    Dockerfile, server configuration and setup script
 - **One process per container.** The setup scripts end with `exec`, so the service becomes PID 1 and receives stop signals directly.
 - **Setup runs once.** The scripts check whether the installation is already done, so a restart keeps the existing data. If a setup step fails, the container exits and Docker restarts it to try again.
 - **A single entry point.** Only nginx publishes a port. WordPress and MariaDB are reachable only from the Docker network.
-- **No password in the images or in Git.** Passwords come from `srcs/.env`, which Git ignores.
+- **No password in the images or in Git.** Passwords are Docker secrets, read from files in `secrets/`, which Git ignores.
+- **Each container gets only what it needs.** nginx receives no password, WordPress does not receive the database root password, and MariaDB does not receive the WordPress account passwords.
 
 ### Virtual Machines vs Docker
 
@@ -67,7 +68,7 @@ A virtual machine runs a complete operating system with its own kernel. It is st
 
 ### Secrets vs Environment Variables
 
-Environment variables are simple to use, but anyone who can run `docker inspect` can read them, and child processes inherit them. Docker secrets are mounted as files in `/run/secrets` and do not appear in the environment or in `docker inspect`. This project currently uses environment variables loaded from an ignored `.env` file. Secrets would be the safer choice for the passwords.
+Environment variables are simple to use, but anyone who can run `docker inspect` can read them, and child processes inherit them. Docker secrets are mounted as files in `/run/secrets` and do not appear in the environment or in `docker inspect`. This project uses both: `srcs/.env` holds the settings that are not confidential, such as the domain and the user names, and the four passwords are secrets. Without Swarm, Compose does not encrypt the secret files on the host, so access to the `secrets/` directory must still be limited.
 
 ### Docker Network vs Host Network
 
@@ -75,7 +76,7 @@ With the host network, a container uses the network of the host directly: there 
 
 ### Docker Volumes vs Bind Mounts
 
-A bind mount links a host path directly into a container, so it depends on the directory layout of the host. A named volume is created and managed by Docker, and can be listed, inspected and removed with `docker volume`. This project uses two named volumes, one for the database and one for the website files. Their `local` driver is configured with a `device` path so that the data is stored in `/home/falakus/data`, as the subject requires.
+A bind mount links a host path directly into a container, so it depends on the directory layout of the host. A named volume is created and managed by Docker, and can be listed, inspected and removed with `docker volume`. This project uses two named volumes, one for the database and one for the website files. The subject also requires the data to be in `/home/falakus/data`, but by default Docker stores volumes in its own directory. For this reason, the `local` driver has a `device` path. Internally it uses a bind option to reach that directory, but the services do not mount a host path: they mount a named volume that Docker manages, and `docker inspect` shows its type as `volume`.
 
 ## Resources
 

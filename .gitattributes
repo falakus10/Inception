@@ -1,0 +1,2 @@
+# Script ve ayar dosyaları Linux container içinde çalışır; satır sonları her bilgisayarda LF olmalı
+* text=auto eol=lf

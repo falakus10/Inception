@@ -11,36 +11,45 @@
 
 ### Configuration and passwords
 
-Create `srcs/.env` with your own values. Git ignores this file; never commit it.
+Git ignores `srcs/.env` and `secrets/`; never commit them.
+
+Create `srcs/.env` with your own values:
 
 ```sh
 DOMAIN_NAME=falakus.42.fr
 
 MYSQL_DATABASE=wordpress
 MYSQL_USER=<database user>
-MYSQL_PASSWORD=<password>
-MYSQL_ROOT_PASSWORD=<password>
 
 WP_ADMIN_USER=<administrator name>
-WP_ADMIN_PASSWORD=<password>
 WP_ADMIN_EMAIL=<email>
 
 WP_USER=<second user name>
 WP_USER_EMAIL=<different email>
-WP_USER_PASSWORD=<password>
 ```
 
 - The administrator name must not contain `admin` or `administrator`, in any letter case.
 - The two email addresses must be different.
 - Put a value in single quotes if it contains spaces, `#` or `$`.
 
-The domain name is also written in `srcs/requirements/nginx/Dockerfile` and `srcs/requirements/nginx/conf/nginx.conf`. Change all three places together.
+Create the `secrets` directory in the root of the repository, with one password per file and no quotes:
+
+| File | Password of | Used by |
+| --- | --- | --- |
+| `secrets/db_root_password.txt` | MariaDB `root` | `mariadb` |
+| `secrets/db_password.txt` | `MYSQL_USER` | `mariadb`, `wordpress` |
+| `secrets/wp_admin_password.txt` | `WP_ADMIN_USER` | `wordpress` |
+| `secrets/wp_user_password.txt` | `WP_USER` | `wordpress` |
+
+Compose mounts them in the containers as `/run/secrets/<name>`, without the `.txt` extension. If a file is empty, the setup stops with a message in `docker logs`.
+
+`DOMAIN_NAME` is also a build argument of the nginx image, which uses it for the certificate and for `server_name`. After changing the domain, run `make` again and update `/etc/hosts`. An existing WordPress installation keeps its old address.
 
 ### Configuration files
 
 | File | Purpose |
 | --- | --- |
-| `srcs/docker-compose.yml` | Services, network, volumes |
+| `srcs/docker-compose.yml` | Services, network, volumes, secrets |
 | `srcs/requirements/nginx/conf/nginx.conf` | HTTPS server and FastCGI |
 | `srcs/requirements/wordpress/conf/www.conf` | php-fpm pool and PHP limits |
 | `srcs/requirements/wordpress/tools/script.sh` | WordPress installation |
@@ -101,4 +110,4 @@ The setup scripts skip the work that is already done:
 - MariaDB is configured only if `/var/lib/mysql/.inception_ready` does not exist. The script creates this file when the setup is complete.
 - WordPress is downloaded only if `wp-config.php` does not exist, and installed only if the database does not contain a site yet.
 
-For this reason, changing the passwords in `srcs/.env` has no effect on an existing installation.
+For this reason, changing the passwords in `secrets/` has no effect on an existing installation.
