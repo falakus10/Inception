@@ -16,16 +16,18 @@ all: up
 up:
 	@mkdir -p $(MARIADB_DIR)
 	@mkdir -p $(WORDPRESS_DIR)
-	@docker-compose $(COMPOSE_FILES) --env-file $(ENV_FILE) up -d --build
+	@docker compose $(COMPOSE_FILES) --env-file $(ENV_FILE) up -d --build
 
 down:
-	@docker-compose $(COMPOSE_FILES) down
+	@docker compose $(COMPOSE_FILES) down
 
 clean: down
-	@docker-compose $(COMPOSE_FILES) down --rmi all
+	@docker compose $(COMPOSE_FILES) down --rmi all
 
+# Veriler container kullanıcılarına ait; sudo gerekmesin diye root yetkili geçici container siler
 fclean: clean
-	@docker-compose $(COMPOSE_FILES) down -v --rmi all
+	@docker compose $(COMPOSE_FILES) down -v --rmi all
+	@docker run --rm -v $(DATA_DIR):/data debian:bookworm rm -rf /data/mariadb /data/wordpress
 	@rm -rf $(DATA_DIR)
 
 re: fclean all

@@ -5,7 +5,7 @@
 ### Prerequisites
 
 - A Linux virtual machine
-- Docker, with the `docker-compose` command available
+- Docker, with the Compose plugin (`docker compose`)
 - `make`
 - This line in `/etc/hosts`: `127.0.0.1 falakus.42.fr`
 
@@ -68,12 +68,14 @@ The upload limit is 64 MB. It is set in both `nginx.conf` and `www.conf`; keep t
 | `make fclean` | Same as `clean`, and also **deletes the volumes and all data** |
 | `make re` | Runs `fclean`, then `make`: **all data is lost** |
 
-The data files belong to the container users, so `make fclean` and `make re` may need `sudo`.
+The containers start in order: WordPress waits until MariaDB is healthy, and nginx waits until WordPress is healthy. The first `make` therefore ends only when the WordPress installation is finished. If it takes too long, read `docker logs mariadb` and `docker logs wordpress`.
+
+The data files belong to the container users, so `make fclean` deletes them from a temporary `debian:bookworm` container that runs as root. `sudo` is not needed, but Docker downloads this image if it is missing.
 
 To use Docker Compose directly:
 
 ```sh
-docker-compose -f srcs/docker-compose.yml --env-file srcs/.env up -d --build
+docker compose -f srcs/docker-compose.yml --env-file srcs/.env up -d --build
 ```
 
 This command does not create the data directories. Run `mkdir -p /home/falakus/data/mariadb /home/falakus/data/wordpress` first.

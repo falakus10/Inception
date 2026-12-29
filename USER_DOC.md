@@ -19,7 +19,7 @@ Run these commands from the root of the project:
 | `make` | Builds and starts the project |
 | `make down` | Stops the project and keeps the data |
 
-The first start takes longer because WordPress is downloaded and installed. The site can show a "502 Bad Gateway" page until this is finished.
+The first start takes longer because WordPress is downloaded and installed. The site is available when the `make` command ends.
 
 **Warning:** `make fclean` and `make re` permanently delete the website and the database.
 
@@ -51,7 +51,7 @@ These values are used only during the first installation. Editing the files late
 docker ps
 ```
 
-`nginx`, `wordpress` and `mariadb` must all have the status `Up`. If one of them is missing or shows `Restarting`, read its messages:
+`nginx`, `wordpress` and `mariadb` must all have the status `Up`, and `wordpress` and `mariadb` must also show `(healthy)`. If one of them is missing or shows `Restarting` or `(unhealthy)`, read its messages:
 
 ```sh
 docker logs nginx

@@ -20,7 +20,7 @@ browser --443/HTTPS--> nginx --9000/FastCGI--> wordpress --3306/SQL--> mariadb
 
 ## Instructions
 
-Requirements: a Linux virtual machine with Docker, the `docker-compose` command and `make`.
+Requirements: a Linux virtual machine with Docker, the `docker compose` plugin and `make`.
 
 1. Point the domain to the machine by adding this line to `/etc/hosts`:
 
