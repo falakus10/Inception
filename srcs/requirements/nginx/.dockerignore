@@ -1,0 +1,4 @@
+# Yalnızca Dockerfile içinde kopyalanan klasörler gönderilir
+*
+!conf
+!tools

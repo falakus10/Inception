@@ -1,7 +1,8 @@
 FROM debian:bookworm
 
 RUN apt-get update && \
-    apt-get install -y --fix-missing \
+    apt-get install -y --no-install-recommends --fix-missing \
+    ca-certificates \
     php8.2-fpm \
     php-mysql \
     php-curl \

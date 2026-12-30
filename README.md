@@ -49,7 +49,7 @@ Docker Compose builds the three images, then creates the network, the volumes an
 ```
 Makefile                      build, start, stop and clean commands
 srcs/docker-compose.yml       services, network, volumes and secrets
-srcs/requirements/nginx/      Dockerfile and server configuration
+srcs/requirements/nginx/      Dockerfile, server configuration and setup script
 srcs/requirements/wordpress/  Dockerfile, php-fpm pool and setup script
 srcs/requirements/mariadb/    Dockerfile, server configuration and setup script
 ```
@@ -59,7 +59,7 @@ srcs/requirements/mariadb/    Dockerfile, server configuration and setup script
 - **One process per container.** The setup scripts end with `exec`, so the service becomes PID 1 and receives stop signals directly.
 - **Setup runs once.** The scripts check whether the installation is already done, so a restart keeps the existing data. If a setup step fails, the container exits and Docker restarts it to try again.
 - **A single entry point.** Only nginx publishes a port. WordPress and MariaDB are reachable only from the Docker network.
-- **No password in the images or in Git.** Passwords are Docker secrets, read from files in `secrets/`, which Git ignores.
+- **No password or private key in the images or in Git.** The TLS key is created when the nginx container first starts. Passwords are Docker secrets, read from files in `secrets/`, which Git ignores.
 - **Each container gets only what it needs.** nginx receives no password, WordPress does not receive the database root password, and MariaDB does not receive the WordPress account passwords.
 
 ### Virtual Machines vs Docker

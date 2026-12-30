@@ -43,7 +43,7 @@ Create the `secrets` directory in the root of the repository, with one password 
 
 Compose mounts them in the containers as `/run/secrets/<name>`, without the `.txt` extension. If a file is empty, the setup stops with a message in `docker logs`.
 
-`DOMAIN_NAME` is also a build argument of the nginx image, which uses it for the certificate and for `server_name`. After changing the domain, run `make` again and update `/etc/hosts`. An existing WordPress installation keeps its old address.
+The nginx container also receives `DOMAIN_NAME` and uses it for `server_name` and for the certificate. The certificate and its private key are created when the container starts for the first time, so they are not in the image. A new container gets a new certificate. After changing the domain, run `make` again and update `/etc/hosts`. An existing WordPress installation keeps its old address.
 
 ### Configuration files
 
@@ -51,6 +51,7 @@ Compose mounts them in the containers as `/run/secrets/<name>`, without the `.tx
 | --- | --- |
 | `srcs/docker-compose.yml` | Services, network, volumes, secrets |
 | `srcs/requirements/nginx/conf/nginx.conf` | HTTPS server and FastCGI |
+| `srcs/requirements/nginx/tools/script.sh` | Certificate and domain name |
 | `srcs/requirements/wordpress/conf/www.conf` | php-fpm pool and PHP limits |
 | `srcs/requirements/wordpress/tools/script.sh` | WordPress installation |
 | `srcs/requirements/mariadb/conf/50-server.cnf` | MariaDB server |
