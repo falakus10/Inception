@@ -72,20 +72,21 @@ services:
       - inception_net
 
 # Named volumes managed by Docker. driver_opts only sets where the local driver
-# stores the data, because the subject requires /home/login/data.
+# stores the data, because the subject requires /home/login/data. The path is
+# DATA_DIR in srcs/.env.
 volumes:
   mariadb_data:
     driver: local
     driver_opts:
       type: none
       o: bind
-      device: /home/falakus/data/mariadb
+      device: ${DATA_DIR:?DATA_DIR is not set in srcs/.env}/mariadb
   wordpress_data:
     driver: local
     driver_opts:
       type: none
       o: bind
-      device: /home/falakus/data/wordpress
+      device: ${DATA_DIR:?DATA_DIR is not set in srcs/.env}/wordpress
 
 secrets:
   db_root_password:

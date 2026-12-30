@@ -17,6 +17,7 @@ Create `srcs/.env` with your own values:
 
 ```sh
 DOMAIN_NAME=falakus.42.fr
+DATA_DIR=/home/falakus/data
 
 MYSQL_DATABASE=wordpress
 MYSQL_USER=<database user>
@@ -28,6 +29,7 @@ WP_USER=<second user name>
 WP_USER_EMAIL=<different email>
 ```
 
+- `DATA_DIR` is where the two volumes store their data. The Makefile and `docker-compose.yml` both read it from this file. Use an absolute path without quotes or spaces.
 - The administrator name must not contain `admin` or `administrator`, in any letter case.
 - The two email addresses must be different.
 - Put a value in single quotes if it contains spaces, `#` or `$`.
@@ -58,6 +60,10 @@ The nginx container also receives `DOMAIN_NAME` and uses it for `server_name` an
 | `srcs/requirements/mariadb/tools/script.sh` | Database and user creation |
 
 The upload limit is 64 MB. It is set in both `nginx.conf` and `www.conf`; keep the two values equal.
+
+### Pinned versions
+
+The WordPress and WP-CLI versions are set in `srcs/requirements/wordpress/Dockerfile`. The build checks the SHA-512 sum of WP-CLI, so change `WP_CLI_VERSION` and `WP_CLI_SHA512` together. `WORDPRESS_VERSION` applies only to a new installation; an existing site is updated from its administration panel.
 
 ## Build and launch
 

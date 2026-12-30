@@ -11,6 +11,9 @@ secrets/
 # Yerel hata takip listesi
 hatalar.md
 
+# Değerlendirme sayfası notları
+evo_page.md
+
 # Editör ve işletim sistemi dosyaları
 .vscode/
 .idea/

@@ -7,7 +7,9 @@ RUN apt-get update && \
 COPY conf/50-server.cnf /etc/mysql/mariadb.conf.d/50-server.cnf
 COPY tools/script.sh /usr/local/bin/script.sh
 
-RUN chmod +x /usr/local/bin/script.sh
+# MariaDB herkesin yazabildiği ayar dosyasını yok sayar
+RUN chmod 644 /etc/mysql/mariadb.conf.d/50-server.cnf && \
+    chmod +x /usr/local/bin/script.sh
 
 RUN mkdir -p /run/mysqld && chown mysql:mysql /run/mysqld
 

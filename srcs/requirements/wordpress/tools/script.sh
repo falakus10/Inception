@@ -35,7 +35,7 @@ done
 if [ ! -f /var/www/html/wp-config.php ]; then
 
     # wp-config.php yalnızca indirme başarılıysa oluşur
-    wp core download --force --allow-root
+    wp core download --version="${WORDPRESS_VERSION}" --force --allow-root
     wp config create \
         --allow-root \
         --dbname="${MYSQL_DATABASE}" \
