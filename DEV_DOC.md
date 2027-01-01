@@ -29,7 +29,7 @@ WP_USER=<second user name>
 WP_USER_EMAIL=<different email>
 ```
 
-- `DATA_DIR` is where the two volumes store their data. The Makefile and `docker-compose.yml` both read it from this file. Use an absolute path without quotes or spaces.
+- `DATA_DIR` is where the two volumes store their data. `docker-compose.yml` reads it from this file, and the Makefile has the same path in its own `DATA_DIR` variable; keep the two values equal.
 - The administrator name must not contain `admin` or `administrator`, in any letter case.
 - The two email addresses must be different.
 - Put a value in single quotes if it contains spaces, `#` or `$`.
