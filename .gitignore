@@ -1,20 +1,15 @@
-# Gizli bilgiler
 .env
 *.env
 secrets/
 
-# TLS anahtar ve sertifikaları
 *.key
 *.crt
 *.pem
 
-# Yerel hata takip listesi
 hatalar.md
 
-# Değerlendirme sayfası notları
 evo_page.md
 
-# Editör ve işletim sistemi dosyaları
 .vscode/
 .idea/
 *.swp

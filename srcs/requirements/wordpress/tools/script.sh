@@ -2,7 +2,6 @@
 
 set -e
 
-# Şifreyi /run/secrets altından okur; dosya yoksa veya boşsa kurulum durur
 read_secret() {
     local file="/run/secrets/$1"
     if [ ! -f "$file" ] || [ ! -s "$file" ]; then
@@ -34,7 +33,6 @@ done
 
 if [ ! -f /var/www/html/wp-config.php ]; then
 
-    # wp-config.php yalnızca indirme başarılıysa oluşur
     wp core download --version="${WORDPRESS_VERSION}" --force --allow-root
     wp config create \
         --allow-root \
@@ -63,7 +61,6 @@ if ! wp user get "${WP_USER}" --allow-root > /dev/null 2>&1; then
         --allow-root
 fi
 
-# php-fpm www-data ile çalışır; dosyalara yazabilmesi gerekir
 chown -R www-data:www-data /var/www/html
 
 exec php-fpm8.2 -F

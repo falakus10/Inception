@@ -87,8 +87,6 @@ docker compose -f srcs/docker-compose.yml --env-file srcs/.env up -d --build
 
 This command does not create the data directories. Run `mkdir -p /home/falakus/data/mariadb /home/falakus/data/wordpress` first.
 
-If `srcs/docker-compose.local.yml` exists, the Makefile also loads it. It is an optional, ignored file for machine-specific settings.
-
 ## Manage containers and volumes
 
 ```sh

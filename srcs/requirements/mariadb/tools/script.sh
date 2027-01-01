@@ -2,10 +2,8 @@
 
 set -e
 
-# Bu dosya yalnızca kurulum tamamen bitince oluşur; yarım kalan kurulum tekrar denenir
 READY_FILE="/var/lib/mysql/.inception_ready"
 
-# Şifreyi /run/secrets altından okur; dosya yoksa veya boşsa kurulum durur
 read_secret() {
     local file="/run/secrets/$1"
     if [ ! -f "$file" ] || [ ! -s "$file" ]; then
@@ -15,7 +13,6 @@ read_secret() {
     tr -d '\r\n' < "$file"
 }
 
-# SQL metni içindeki \ ve ' karakterlerini etkisizleştirir
 sql_escape() {
     local value="$1"
     value=${value//\\/\\\\}
